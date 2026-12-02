@@ -232,6 +232,21 @@ fn bin(x: Scalar) -> String
     ```
     [:material-play-circle: Run this example](https://numbat.dev/?q=42%20%2D%3E%20bin){ .md-button }
 
+### `bin32`
+Get a binary representation with at least 32 digits, grouped in fours from the right.
+
+```nbt
+fn bin32(x: Scalar) -> String
+```
+
+!!! example "Example"
+    ```nbt
+    0xF3A00 -> bin32
+
+        = "0b0000_0000_0000_1111_0011_1010_0000_0000"    [String]
+    ```
+    [:material-play-circle: Run this example](https://numbat.dev/?q=0xF3A00%20%2D%3E%20bin32){ .md-button }
+
 ### `oct`
 Get an octal representation of a number.
 
