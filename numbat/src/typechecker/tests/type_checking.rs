@@ -547,6 +547,23 @@ fn no_dimensionless_base_units() {
 }
 
 #[test]
+fn conversion_to_named_function_reports_incompatible_dimensions() {
+    let TypeCheckError::IncompatibleDimensions(error) =
+        get_typecheck_error("b -> takes_a_returns_a")
+    else {
+        panic!("expected a dimension mismatch in a named function call");
+    };
+
+    assert_eq!(
+        error.operation,
+        "argument 1 of function call to 'takes_a_returns_a'"
+    );
+    assert_eq!(error.expected_name, "parameter type");
+    assert_eq!(error.actual_name_for_fix, "function argument");
+    assert_successful_typecheck("a -> takes_a_returns_a");
+}
+
+#[test]
 fn callables() {
     assert_successful_typecheck("callable(a)");
     assert_successful_typecheck("a -> callable");

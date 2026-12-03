@@ -451,9 +451,26 @@ impl TypeChecker {
                 span_op,
             } => {
                 let lhs_checked = self.elaborate_expression(lhs)?;
-                let rhs_checked = self.elaborate_expression(rhs)?;
-
                 let lhs_type = lhs_checked.get_type();
+
+                if *op == BinaryOperator::ConvertTo
+                    && let Some((function_name, signature)) =
+                        self.env.get_proper_function_reference(rhs)
+                {
+                    return proper_function_call(ProperFunctionCallArgs {
+                        registry: &self.registry,
+                        constraints: &mut self.constraints,
+                        name_generator: &mut self.name_generator,
+                        span: &rhs.full_span(),
+                        full_span: &ast.full_span(),
+                        function_name,
+                        signature,
+                        arguments: vec![lhs_checked],
+                        argument_types: vec![lhs_type],
+                    });
+                }
+
+                let rhs_checked = self.elaborate_expression(rhs)?;
                 let rhs_type = rhs_checked.get_type();
 
                 if rhs_type.is_fn_type() && op == &BinaryOperator::ConvertTo {
