@@ -3207,11 +3207,11 @@ mod tests {
             "jax(
               2 m,
               5 m,
-            "), @r###"
+            "), @"
         Successfully parsed:
         Errors encountered:
         Missing closing parenthesis ')' - ParseError { kind: MissingClosingParen, span: Span { start: ByteIndex(55), end: ByteIndex(55), code_source_id: 0 } }
-        "###);
+        ");
     }
 
     #[test]
@@ -3326,28 +3326,22 @@ mod tests {
             "print(
               2 m,
               5 m,
-            "), @r###"
+            "), @"
         Successfully parsed:
         Errors encountered:
         Missing closing parenthesis ')' - ParseError { kind: MissingClosingParen, span: Span { start: ByteIndex(57), end: ByteIndex(57), code_source_id: 0 } }
-        "###);
+        ");
     }
 
     #[test]
     fn logical_operation() {
         // basic
         assert_snapshot!(snap_parse(
-            "true || false"), @r###"
-        Expression(BinaryOperator { op: LogicalOr, lhs: Boolean(Span { start: ByteIndex(0), end: ByteIndex(4), code_source_id: 0 }, true), rhs: Boolean(Span { start: ByteIndex(8), end: ByteIndex(13), code_source_id: 0 }, false), span_op: Some(Span { start: ByteIndex(5), end: ByteIndex(7), code_source_id: 0 }) })
-        "###);
+            "true || false"), @"Expression(BinaryOperator { op: LogicalOr, lhs: Boolean(Span { start: ByteIndex(0), end: ByteIndex(4), code_source_id: 0 }, true), rhs: Boolean(Span { start: ByteIndex(8), end: ByteIndex(13), code_source_id: 0 }, false), span_op: Some(Span { start: ByteIndex(5), end: ByteIndex(7), code_source_id: 0 }) })");
         assert_snapshot!(snap_parse(
-            "true && false"), @r###"
-        Expression(BinaryOperator { op: LogicalAnd, lhs: Boolean(Span { start: ByteIndex(0), end: ByteIndex(4), code_source_id: 0 }, true), rhs: Boolean(Span { start: ByteIndex(8), end: ByteIndex(13), code_source_id: 0 }, false), span_op: Some(Span { start: ByteIndex(5), end: ByteIndex(7), code_source_id: 0 }) })
-        "###);
+            "true && false"), @"Expression(BinaryOperator { op: LogicalAnd, lhs: Boolean(Span { start: ByteIndex(0), end: ByteIndex(4), code_source_id: 0 }, true), rhs: Boolean(Span { start: ByteIndex(8), end: ByteIndex(13), code_source_id: 0 }, false), span_op: Some(Span { start: ByteIndex(5), end: ByteIndex(7), code_source_id: 0 }) })");
         assert_snapshot!(snap_parse(
-            "!true"), @r###"
-        Expression(UnaryOperator { op: LogicalNeg, expr: Boolean(Span { start: ByteIndex(1), end: ByteIndex(5), code_source_id: 0 }, true), span_op: Span { start: ByteIndex(0), end: ByteIndex(1), code_source_id: 0 } })
-        "###);
+            "!true"), @"Expression(UnaryOperator { op: LogicalNeg, expr: Boolean(Span { start: ByteIndex(1), end: ByteIndex(5), code_source_id: 0 }, true), span_op: Span { start: ByteIndex(0), end: ByteIndex(1), code_source_id: 0 } })");
 
         // priority
         #[rustfmt::skip]
@@ -3753,12 +3747,12 @@ mod tests {
         // error on the last character of a line
         assert_snapshot!(snap_parse(
             "1 +\x20
-            2 + 3"), @r###"
+            2 + 3"), @"
         Successfully parsed:
         Expression(BinaryOperator { op: Add, lhs: Scalar(Span { start: ByteIndex(17), end: ByteIndex(18), code_source_id: 0 }, Number(2.0)), rhs: Scalar(Span { start: ByteIndex(21), end: ByteIndex(22), code_source_id: 0 }, Number(3.0)), span_op: Some(Span { start: ByteIndex(19), end: ByteIndex(20), code_source_id: 0 }) })
         Errors encountered:
         Expected one of: number, identifier, parenthesized expression, struct instantiation, list - ParseError { kind: ExpectedPrimary, span: Span { start: ByteIndex(4), end: ByteIndex(5), code_source_id: 0 } }
-        "###);
+        ");
         // error in the middle of something
         assert_snapshot!(snap_parse(
             "
@@ -3778,32 +3772,32 @@ mod tests {
             "
             let tamo =
                 * cool
-            "), @r###"
+            "), @"
         Successfully parsed:
         Errors encountered:
         Expected one of: number, identifier, parenthesized expression, struct instantiation, list - ParseError { kind: ExpectedPrimary, span: Span { start: ByteIndex(40), end: ByteIndex(41), code_source_id: 0 } }
-        "###);
+        ");
         // error on a multiline if
         assert_snapshot!(snap_parse(
             "
             if a =
                 then false
                 else true
-            "), @r###"
+            "), @"
         Successfully parsed:
         Errors encountered:
         Expected 'then' in if-then-else condition - ParseError { kind: ExpectedThen, span: Span { start: ByteIndex(18), end: ByteIndex(19), code_source_id: 0 } }
         Expected one of: number, identifier, parenthesized expression, struct instantiation, list - ParseError { kind: ExpectedPrimary, span: Span { start: ByteIndex(36), end: ByteIndex(40), code_source_id: 0 } }
         Expected one of: number, identifier, parenthesized expression, struct instantiation, list - ParseError { kind: ExpectedPrimary, span: Span { start: ByteIndex(63), end: ByteIndex(67), code_source_id: 0 } }
-        "###);
+        ");
 
         // #260
         assert_snapshot!(snap_parse(
-            "x = 3"), @r###"
+            "x = 3"), @r#"
         Successfully parsed:
         Expression(Identifier(Span { start: ByteIndex(0), end: ByteIndex(1), code_source_id: 0 }, "x"))
         Errors encountered:
         Trailing '=' sign. Use `let x = …` if you intended to define a new constant. - ParseError { kind: TrailingEqualSign("x"), span: Span { start: ByteIndex(2), end: ByteIndex(3), code_source_id: 0 } }
-        "###);
+        "#);
     }
 }

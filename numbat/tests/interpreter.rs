@@ -399,88 +399,88 @@ fn test_math() {
 fn test_incompatible_dimension_errors() {
     assert_snapshot!(
         get_error_message("kg m / s^2 + kg m^2"),
-        @r###"
+        @"
      left hand side: Length  × Mass × Time⁻²    [= Force]
     right hand side: Length² × Mass             [= MomentOfInertia]
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("1 + m"),
-        @r###"
+        @"
      left hand side: Scalar    [= Angle, Scalar, SolidAngle]
     right hand side: Length
 
     Suggested fix: divide the expression on the right hand side by a `Length` factor
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("m / s + K A"),
-        @r###"
+        @"
      left hand side: Length / Time            [= Velocity]
     right hand side: Current × Temperature
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("m + 1 / m"),
-        @r###"
+        @"
      left hand side: Length
     right hand side: Length⁻¹    [= Wavenumber]
 
     Suggested fix: invert the expression on the right hand side
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("kW -> J"),
-        @r###"
+        @"
      left hand side: Length² × Mass × Time⁻³    [= Power]
     right hand side: Length² × Mass × Time⁻²    [= Energy, Torque]
 
     Suggested fix: divide the expression on the right hand side by a `Time` factor
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("sin(1 meter)"),
-        @r###"
+        @"
     parameter type: Scalar    [= Angle, Scalar, SolidAngle]
      argument type: Length
 
     Suggested fix: divide the function argument by a `Length` factor
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("let x: Acceleration = 4 m / s"),
-        @r###"
+        @"
     specified dimension: Length × Time⁻²    [= Acceleration]
        actual dimension: Length × Time⁻¹    [= Velocity]
 
     Suggested fix: divide the right hand side expression by a `Time` factor
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("unit x: Acceleration = 4 m / s"),
-        @r###"
+        @"
     specified dimension: Length × Time⁻²    [= Acceleration]
        actual dimension: Length × Time⁻¹    [= Velocity]
 
     Suggested fix: divide the right hand side expression by a `Time` factor
-    "###
+    "
     );
 
     assert_snapshot!(
         get_error_message("fn acceleration(length: Length, time: Time) -> Acceleration = length / time"),
-        @r###"
+        @"
     specified return type: Length × Time⁻²    [= Acceleration]
        actual return type: Length × Time⁻¹    [= Velocity]
 
     Suggested fix: divide the expression in the function body by a `Time` factor
-    "###
+    "
     );
 }
 
@@ -764,57 +764,57 @@ fn test_unknown_dimension_error() {
     // Typo in dimension name: "Lenght" instead of "Length"
     assert_snapshot!(
         get_diagnostic_output("unit my_length: Lenght"),
-        @r###"
-error: while type checking
-  ┌─ <internal:3>:1:17
-  │
-1 │ unit my_length: Lenght
-  │                 ^^^^^^ Unknown dimension 'Lenght'
-  │
-  = Did you mean 'Length'?
-"###
+        @"
+    error: while type checking
+      ┌─ <internal:3>:1:17
+      │
+    1 │ unit my_length: Lenght
+      │                 ^^^^^^ Unknown dimension 'Lenght'
+      │
+      = Did you mean 'Length'?
+    "
     );
 
     // Unknown dimension in a derived dimension definition
     assert_snapshot!(
         get_diagnostic_output("dimension Foo = Lenght * Time"),
-        @r###"
-error: while type checking
-  ┌─ <internal:3>:1:17
-  │
-1 │ dimension Foo = Lenght * Time
-  │                 ^^^^^^ Unknown dimension 'Lenght'
-  │
-  = Did you mean 'Length'?
-"###
+        @"
+    error: while type checking
+      ┌─ <internal:3>:1:17
+      │
+    1 │ dimension Foo = Lenght * Time
+      │                 ^^^^^^ Unknown dimension 'Lenght'
+      │
+      = Did you mean 'Length'?
+    "
     );
 
     // Unknown dimension in function parameter type
     assert_snapshot!(
         get_diagnostic_output("fn speed(x: Velocty) -> Scalar = 1"),
-        @r###"
-error: while type checking
-  ┌─ <internal:3>:1:13
-  │
-1 │ fn speed(x: Velocty) -> Scalar = 1
-  │             ^^^^^^^ Unknown dimension 'Velocty'
-  │
-  = Did you mean 'Velocity'?
-"###
+        @"
+    error: while type checking
+      ┌─ <internal:3>:1:13
+      │
+    1 │ fn speed(x: Velocty) -> Scalar = 1
+      │             ^^^^^^^ Unknown dimension 'Velocty'
+      │
+      = Did you mean 'Velocity'?
+    "
     );
 
     // Partial dimension name that is a substring of the correct one
     assert_snapshot!(
         get_diagnostic_output("let density: Density = 1.24 g/cm³"),
-        @r###"
-error: while type checking
-  ┌─ <internal:3>:1:14
-  │
-1 │ let density: Density = 1.24 g/cm³
-  │              ^^^^^^^ Unknown dimension 'Density'
-  │
-  = Did you mean 'MassDensity'?
-"###
+        @"
+    error: while type checking
+      ┌─ <internal:3>:1:14
+      │
+    1 │ let density: Density = 1.24 g/cm³
+      │              ^^^^^^^ Unknown dimension 'Density'
+      │
+      = Did you mean 'MassDensity'?
+    "
     );
 }
 
@@ -1311,89 +1311,89 @@ mod tests {
 
         #[test]
         fn fails_and_does_not_show_original_values_when_same_units() {
-            insta::assert_snapshot!(fail("assert_eq(200cm, 201cm, 0.1cm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(200cm, 201cm, 0.1cm)"), @"
             Assertion failed because the following two quantities differ by 1.0 cm, which is more than 0.1 cm:
               200.0 cm
               201.0 cm
-            "###);
+            ");
         }
 
         #[test]
         fn fails_and_show_original_values_for_rhs_only() {
             // approximate equality failure with different units for rhs shows original values in parentheses for rhs only
-            insta::assert_snapshot!(fail("assert_eq(2000mm, 201cm, 0.1cm to mm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(2000mm, 201cm, 0.1cm to mm)"), @"
             Assertion failed because the following two quantities differ by 10 mm, which is more than 1 mm:
               2000 mm
               2010 mm (201 cm)
-            "###);
+            ");
         }
 
         #[test]
         fn fails_and_show_original_values_for_lhs_only() {
             // approximate equality failure with different units for lhs shows original values in parentheses for lhs only
-            insta::assert_snapshot!(fail("assert_eq(2m, 2010mm, 0.1cm to mm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(2m, 2010mm, 0.1cm to mm)"), @"
             Assertion failed because the following two quantities differ by 10 mm, which is more than 1 mm:
               2000 mm (2 m)
               2010 mm
-            "###);
+            ");
         }
 
         #[test]
         fn fails_and_show_original_values_for_lhs_and_rhs() {
             // approximate equality failure with different units for lhs and rhs shows original values in parentheses for lhs and rhs
-            insta::assert_snapshot!(fail("assert_eq(2m, 201cm, 0.1cm to mm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(2m, 201cm, 0.1cm to mm)"), @"
             Assertion failed because the following two quantities differ by 10 mm, which is more than 1 mm:
               2000 mm (2 m)
               2010 mm (201 cm)
-            "###);
+            ");
         }
 
         #[test]
         fn fails_and_formats_to_match_precision_of_eps() {
             // check lhs, rhs, and diff have the same number of decimal places as epsilon
             // extra 0s at the end of epsilon are not currently considered
-            insta::assert_snapshot!(fail("assert_eq(212121000.123456cm, 212121001.123456cm, 0.900cm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(212121000.123456cm, 212121001.123456cm, 0.900cm)"), @"
             Assertion failed because the following two quantities differ by 1.0 cm, which is more than 0.9 cm:
               212121000.1 cm
               212121001.1 cm
-            "###);
+            ");
 
             // check left padding and alignment when lhs and rhs are positive
-            insta::assert_snapshot!(fail("assert_eq(2.0000006cm, 243.311336cm, 0.0001mm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(2.0000006cm, 243.311336cm, 0.0001mm)"), @"
             Assertion failed because the following two quantities differ by 2413.1134 mm, which is more than 0.0001 mm:
               0020.0000 mm (2.0 cm)
               2433.1134 mm (243.311 cm)
-            "###);
+            ");
 
             // check left padding and alignment when lhs and rhs are negative
-            insta::assert_snapshot!(fail("assert_eq(-2.0000006cm, -243cm, 0.0001mm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(-2.0000006cm, -243cm, 0.0001mm)"), @"
             Assertion failed because the following two quantities differ by 2410.0000 mm, which is more than 0.0001 mm:
               -0020.0000 mm (-2.0 cm)
               -2430.0000 mm (-243 cm)
-            "###);
+            ");
 
             // check left padding and alignment when only rhs is negative
-            insta::assert_snapshot!(fail("assert_eq(2.0000006cm, -243cm, 0.0001mm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(2.0000006cm, -243cm, 0.0001mm)"), @"
             Assertion failed because the following two quantities differ by 2450.0000 mm, which is more than 0.0001 mm:
               00020.0000 mm (2.0 cm)
               -2430.0000 mm (-243 cm)
-            "###);
+            ");
 
             // check lhs, rhs, and diff have the same number of decimal places as epsilon when epsilon is negative
-            insta::assert_snapshot!(fail("assert_eq(212121000.123456cm, 212121001.123456cm, -0.900cm)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(212121000.123456cm, 212121001.123456cm, -0.900cm)"), @"
             Assertion failed because the following two quantities differ by 1.0 cm, which is more than -0.9 cm:
               212121000.1 cm
               212121001.1 cm
-            "###);
+            ");
         }
 
         #[test]
         fn issue505_angles() {
-            insta::assert_snapshot!(fail("assert_eq(-77° + 0′ + 32″, -77.0089°, 1e-4°)"), @r###"
+            insta::assert_snapshot!(fail("assert_eq(-77° + 0′ + 32″, -77.0089°, 1e-4°)"), @"
             Assertion failed because the following two quantities differ by 0.0178°, which is more than 0.0001°:
               -76.9911° (-277_168″)
               -77.0089°
-            "###);
+            ");
         }
     }
 }
