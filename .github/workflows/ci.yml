@@ -177,6 +177,8 @@ jobs:
         case ${{ matrix.job.target }} in
           arm-unknown-linux-*) sudo apt-get -y update ; sudo apt-get -y install gcc-arm-linux-gnueabihf ;;
           aarch64-unknown-linux-gnu) sudo apt-get -y update ; sudo apt-get -y install gcc-aarch64-linux-gnu ;;
+          i686-unknown-linux-*) sudo apt -y install tzdata-legacy ;;
+          x86_64-unknown-linux-*) sudo apt -y install tzdata-legacy ;;
         esac
 
     - name: Install Rust toolchain
