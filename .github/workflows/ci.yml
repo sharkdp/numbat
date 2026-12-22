@@ -238,6 +238,8 @@ jobs:
 
     - name: Run tests
       shell: bash
+      env:
+        INSTA_WORKSPACE_ROOT: ${{ github.workspace }}
       run: $BUILD_CMD test --locked --target=${{ matrix.job.target }} ${{ steps.test-options.outputs.CARGO_TEST_OPTIONS}}
 
     - name: Create tarball
