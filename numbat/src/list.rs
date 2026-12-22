@@ -193,23 +193,23 @@ mod test {
         assert_eq!(list.len(), 4);
         assert_eq!(alloc, Arc::as_ptr(&list.alloc));
 
-        insta::assert_debug_snapshot!(list, @r###"
+        insta::assert_debug_snapshot!(list, @"
         [
             0,
             1,
             2,
             3,
         ]
-        "###);
+        ");
         let iter: Vec<_> = list.iter().collect();
-        insta::assert_debug_snapshot!(iter, @r###"
+        insta::assert_debug_snapshot!(iter, @"
         [
             0,
             1,
             2,
             3,
         ]
-        "###);
+        ");
 
         list.tail().unwrap();
         assert_eq!(list.len(), 3);
@@ -217,19 +217,19 @@ mod test {
         assert_eq!(list.len(), 2);
         assert_eq!(alloc, Arc::as_ptr(&list.alloc));
 
-        insta::assert_debug_snapshot!(list, @r###"
+        insta::assert_debug_snapshot!(list, @"
         [
             2,
             3,
         ]
-        "###);
+        ");
         let iter: Vec<_> = list.iter().collect();
-        insta::assert_debug_snapshot!(iter, @r###"
+        insta::assert_debug_snapshot!(iter, @"
         [
             2,
             3,
         ]
-        "###);
+        ");
 
         list.tail().unwrap();
         list.tail().unwrap();

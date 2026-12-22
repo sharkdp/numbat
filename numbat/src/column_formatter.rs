@@ -115,45 +115,41 @@ fn test_column_formatter() {
     {
         let elements = &["one", "two", "three", "four", "five", "six", "seven"];
 
-        assert_snapshot!(format(80, elements), @r###"
-        one  two  three  four  five  six  seven  
-        "###);
+        assert_snapshot!(format(80, elements), @"one  two  three  four  five  six  seven");
 
-        assert_snapshot!(format(42, elements), @r###"
-        one  two  three  four  five  six  seven  
-        "###);
+        assert_snapshot!(format(42, elements), @"one  two  three  four  five  six  seven");
 
-        assert_snapshot!(format(21, elements), @r###"
+        assert_snapshot!(format(21, elements), @"
         one    four  seven  
         two    five  
-        three  six   
-        "###);
+        three  six
+        ");
 
-        assert_snapshot!(format(20, elements), @r###"
+        assert_snapshot!(format(20, elements), @"
         one    four  seven  
         two    five  
-        three  six   
-        "###);
+        three  six
+        ");
 
-        assert_snapshot!(format(10, elements), @r###"
+        assert_snapshot!(format(10, elements), @"
         one    
         two    
         three  
         four   
         five   
         six    
-        seven  
-        "###);
+        seven
+        ");
 
-        assert_snapshot!(format(4, elements), @"one  two  three  four  five  six  seven  ");
+        assert_snapshot!(format(4, elements), @"one  two  three  four  five  six  seven");
     }
 
     assert_snapshot!(format(80, &["one"]), @"one");
 
     assert_snapshot!(format(80, &[]), @"");
 
-    assert_snapshot!(format(12, &["aaaa", "bbbb", "cccc", "dddd"]), @r###"
+    assert_snapshot!(format(12, &["aaaa", "bbbb", "cccc", "dddd"]), @"
     aaaa  cccc  
-    bbbb  dddd  
-    "###);
+    bbbb  dddd
+    ");
 }

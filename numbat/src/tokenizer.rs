@@ -1019,89 +1019,89 @@ fn test_tokenize_numbers() {
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("12").unwrap(),
-        @r###"
+        @r#"
     "12", Number, 0
     "", Eof, 2
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("1_2").unwrap(),
-        @r###"
+        @r#"
     "1_2", Number, 0
     "", Eof, 3
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("1.").unwrap(),
-        @r###"
+        @r#"
     "1.", Number, 0
     "", Eof, 2
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("1.2").unwrap(),
-        @r###"
+        @r#"
     "1.2", Number, 0
     "", Eof, 3
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("1_1.2_2").unwrap(),
-        @r###"
+        @r#"
     "1_1.2_2", Number, 0
     "", Eof, 7
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("0b01").unwrap(),
-        @r###"
+        @r#"
     "0b01", IntegerWithBase(2), 0
     "", Eof, 4
-    "###
+    "#
     );
     insta::assert_snapshot!(
         tokenize_reduced_pretty("0b1_0").unwrap(),
-        @r###"
+        @r#"
     "0b1_0", IntegerWithBase(2), 0
     "", Eof, 5
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("0o01234567").unwrap(),
-        @r###"
+        @r#"
     "0o01234567", IntegerWithBase(8), 0
     "", Eof, 10
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("0o1_2").unwrap(),
-        @r###"
+        @r#"
     "0o1_2", IntegerWithBase(8), 0
     "", Eof, 5
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("0x1234567890abcdef").unwrap(),
-        @r###"
+        @r#"
     "0x1234567890abcdef", IntegerWithBase(16), 0
     "", Eof, 18
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("0x1_2").unwrap(),
-        @r###"
+        @r#"
     "0x1_2", IntegerWithBase(16), 0
     "", Eof, 5
-    "###
+    "#
     );
 
     // Failing queries
@@ -1296,28 +1296,28 @@ fn test_tokenize_string() {
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty(r#""start \"inner\" end""#).unwrap(),
-        @r###"
+        @r#"
     "\"start \\\"inner\\\" end\"", StringFixed, 0
     "", Eof, 21
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty(r#""start {{inner}} end""#).unwrap(),
-        @r###"
+        @r#"
     "\"start {{inner}} end\"", StringFixed, 0
     "", Eof, 21
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty(r#""start {1} \"inner\" end""#).unwrap(),
-        @r###"
+        @r#"
     "\"start {", StringInterpolationStart, 0
     "1", Number, 8
     "} \\\"inner\\\" end\"", StringInterpolationEnd, 9
     "", Eof, 25
-    "###
+    "#
     );
 }
 
@@ -1325,22 +1325,22 @@ fn test_tokenize_string() {
 fn test_logical_operators() {
     insta::assert_snapshot!(
         tokenize_reduced_pretty("true || false").unwrap(),
-        @r###"
+        @r#"
     "true", True, 0
     "||", LogicalOr, 5
     "false", False, 8
     "", Eof, 13
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("true && false").unwrap(),
-        @r###"
+        @r#"
     "true", True, 0
     "&&", LogicalAnd, 5
     "false", False, 8
     "", Eof, 13
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
@@ -1379,24 +1379,24 @@ fn test_is_subscript_char() {
 fn test_field_access() {
     insta::assert_snapshot!(
         tokenize_reduced_pretty("instance2.field").unwrap(),
-        @r###"
+        @r#"
     "instance2", Identifier, 0
     ".", Period, 9
     "field", Identifier, 10
     "", Eof, 15
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
         tokenize_reduced_pretty("function().field").unwrap(),
-        @r###"
+        @r#"
     "function", Identifier, 0
     "(", LeftParen, 8
     ")", RightParen, 9
     ".", Period, 10
     "field", Identifier, 11
     "", Eof, 16
-    "###
+    "#
     );
 
     insta::assert_snapshot!(
@@ -1419,7 +1419,7 @@ fn test_field_access() {
 fn test_lists() {
     insta::assert_snapshot!(
         tokenize_reduced_pretty("[1, 2.3, 4]").unwrap(),
-        @r###"
+        @r#"
     "[", LeftBracket, 0
     "1", Number, 1
     ",", Comma, 2
@@ -1428,6 +1428,6 @@ fn test_lists() {
     "4", Number, 9
     "]", RightBracket, 10
     "", Eof, 11
-    "###
+    "#
     );
 }
